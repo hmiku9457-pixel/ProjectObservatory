@@ -1,0 +1,2 @@
+export function frameSampler(capacity=120){if(!Number.isInteger(capacity)||capacity<1)throw new RangeError("capacity");const samples=[];return {add(ms){if(Number.isFinite(ms)&&ms>0){samples.push(ms);if(samples.length>capacity)samples.shift();}},reset(){samples.length=0;},report(){if(!samples.length)return null;const sorted=[...samples].sort((a,b)=>a-b),mean=samples.reduce((a,b)=>a+b,0)/samples.length;return {count:samples.length,meanMs:mean,fps:1000/mean,p95Ms:sorted[Math.ceil(sorted.length*.95)-1]};}}};}
+
