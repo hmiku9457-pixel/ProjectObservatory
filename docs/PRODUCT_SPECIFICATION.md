@@ -1,4 +1,8 @@
 # Project Observatory — Concept Draft 1
+
+## Binding scope override — isolated external draft
+The external implementation is strictly local and offline-capable, using entirely fictional fixture data. No GitHub account/repository access (including browsing other public repositories), no GitHub API calls, no Supabase SDK/API/project/database access, no real authentication, no external monitoring probes, no deployment, no workflows, no credentials. Supply source as a local folder/archive; owner alone imports changes into GitHub. Use provider-neutral interfaces and in-memory/local mock adapters; simulate refresh, failures, timestamps, auth and monitoring. Real integration is a separate owner-controlled future phase. References to live architecture below describe future intent only and are not authorization or requirements for this draft. Do not request access. No real project names, identifiers or infrastructure details in fixtures.
+
 Status: concept consolidated; implementation not started. No deadline. This is a personal, read-only observatory, not a project management system. German or English content is acceptable; technical identifiers are English.
 
 ## K1 — Project model
@@ -20,7 +24,7 @@ One root PROJECT_STATUS.json per repository; schema version, short titles/summar
 ## K9 — Agent maintenance
 Agents update at meaningful completed work sections, not every edit. May record ideas/findings and factual progress; no autonomous approval, acceptance, binding deadline changes or freeze lifting. During freeze metadata edits only if explicitly permitted and trigger neither deployment nor any workflow. No separate validation workflow. Integrate monitored repos individually later with owner approval. See AGENTS.md.
 ## K10 — Architecture
-GitHub Pages frontend; Supabase Edge Functions, PostgreSQL snapshot cache, Cron and Auth. Share existing Personal Game Tracker Supabase project with isolated schema/access rules; no new Supabase project. Read-only external access, no automatic repair or reactivation. Only owner's GitHub account. Observatory itself is included as a planet. See ARCHITECTURE.md.
+GitHub Pages frontend; Supabase Edge Functions, PostgreSQL snapshot cache, Cron and Auth. Share existing owner-controlled backend project with isolated schema/access rules; no new Supabase project. Read-only external access, no automatic repair or reactivation. Only owner's GitHub account. Observatory itself is included as a planet. See ARCHITECTURE.md.
 ## K11 — Experience
 Four views: login, universe, planetary inspection, dates/deadlines. Photorealistic 3D solar system, natural planets, moons encode messages, connected glass HUDs, central sun opens dates. Counters informational only; no separate cross-project messages or development page. See DESIGN_SPECIFICATION.md.
 ## K12 — Processing and governance
