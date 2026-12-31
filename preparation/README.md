@@ -1,0 +1,2 @@
+# Isolated implementation candidates
+Dependency-free ES modules for later TypeScript integration. Not the application, not production-approved. Run node --test preparation/core/core.test.mjs with Node 20+. Review against docs and expand coverage before adoption. Temporal messages, development visibility and cache are partial implementations; full operational/finding/blocker derivation, schema semantic validation, adapter orchestration, texture generation, TypeScript contracts and rendering remain pending. No external calls. Visual seed is not a renderer.
