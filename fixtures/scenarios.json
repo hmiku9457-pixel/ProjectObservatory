@@ -1,0 +1,53 @@
+{
+  "clock": "2026-12-31T12:00:00+01:00",
+  "projects": [
+    {
+      "repoId": "fiction-001",
+      "name": "Orbital Archive",
+      "document": "orbital-archive.json"
+    },
+    {
+      "repoId": "fiction-002",
+      "name": "Nebula Studio",
+      "document": "minimal.json"
+    },
+    {
+      "repoId": "fiction-003",
+      "name": "Lunar Atlas",
+      "document": "minimal.json"
+    },
+    {
+      "repoId": "fiction-004",
+      "name": "Observatory Demo",
+      "document": "minimal.json"
+    },
+    {
+      "repoId": "fiction-005",
+      "name": "Comet Workshop",
+      "document": "minimal.json"
+    }
+  ],
+  "refreshCases": [
+    "all-success",
+    "partial-source-failure",
+    "invalid-document-retain-last-good",
+    "new-invalid-document",
+    "confirmed-removal",
+    "concurrent-refresh"
+  ],
+  "monitoringCases": [
+    "production-offline",
+    "staging-offline",
+    "workflow-failed-website-online",
+    "unknown",
+    "maintenance"
+  ],
+  "layoutCounts": [
+    1,
+    5,
+    8,
+    12,
+    20,
+    25
+  ]
+}
