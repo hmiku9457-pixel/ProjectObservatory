@@ -29,7 +29,7 @@ export function temporalMessages(repoId,doc,now){
    if(!["open","inProgress"].includes(p.status)) continue;
    out.push({repoId,category:"temporal",rootId:p.id,severity:temporalSeverity(d.date,now,p.impact),title:p.title,dateId:d.id});
   }
-  if(d.commitment==="binding" && d.type!=="event" && !linked.length)
+  if(d.commitment==="binding" && d.type!=="event")
    out.push({repoId,category:"temporal",rootId:d.id,severity:temporalSeverity(d.date,now,d.impact),title:d.title});
  }
  return out;
