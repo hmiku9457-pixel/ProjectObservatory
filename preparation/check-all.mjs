@@ -1,0 +1,2 @@
+import {spawnSync} from "node:child_process";import {fileURLToPath} from "node:url";import {readdirSync} from "node:fs";const root=fileURLToPath(new URL(".",import.meta.url));const tests=readdirSync(root+"/core").filter(n=>n.endsWith(".test.mjs")).sort().map(n=>"core/"+n);for(const args of [["--test",...tests],["check-architecture.mjs"],["benchmark.mjs"]]){const r=spawnSync(process.execPath,args,{cwd:root,stdio:"inherit"});if(r.error)throw r.error;if(r.status!==0)process.exit(r.status??1);}
+
