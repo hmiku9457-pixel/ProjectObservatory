@@ -1,0 +1,2 @@
+export function createSceneRegistry(){const entries=new Map();return {register(id,resource){if(entries.has(id))throw Error("Duplicate scene "+id);entries.set(id,resource);},remove(id){const r=entries.get(id);if(!r)return false;entries.delete(id);r.dispose?.();return true;},get(id){return entries.get(id);},dispose(){const errors=[];for(const [id,r] of entries){entries.delete(id);try{r.dispose?.();}catch(e){errors.push(e);}}return errors;}};}
+
