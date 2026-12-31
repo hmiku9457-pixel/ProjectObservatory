@@ -1,0 +1,7 @@
+import test from "node:test";import assert from "node:assert/strict";import {dateView} from "./date-view.mjs";import {validateDates} from "./date-validation.mjs";import {createRefreshCoordinator} from "./refresh-coordinator.mjs";
+test("past informational date hidden, binding deadline retained",()=>{const r=dateView({dates:[{id:"a",date:"2026-12-01",status:"pending",commitment:"informational"},{id:"b",date:"2026-12-01",status:"pending",commitment:"binding",type:"deadline"}]},"2026-12-31");assert.deepEqual(r.overdue.map(d=>d.id),["b"]);assert.equal(r.timeline.length,0);});
+test("invalid calendar date",()=>assert.equal(validateDates({dates:[{id:"a",date:"2026-02-30"}]}).length,1));
+test("reversed range",()=>assert.equal(validateDates({dates:[{id:"a",date:"2026-12-31",endDate:"2026-12-01"}]}).length,1));
+test("refresh isolates failure and preserves last good",async()=>{let n=0;const c=createRefreshCoordinator({a:{async acquire(){if(n++)throw Error("mock failure");return {ok:true,value:42};}},b:{async acquire(){return {ok:true,value:1};}}});await c.refresh();const r=await c.refresh();assert.equal(r.a.value,42);assert.equal(r.a.state,"stale");assert.equal(r.b.state,"fresh");});
+test("daily tick once",async()=>{let n=0;const c=createRefreshCoordinator({a:{async acquire(){n++;return {ok:true,value:1};}}},{clock:()=>new Date("2026-12-31T08:00:00Z")});await c.tick();await c.tick();assert.equal(n,1);});
+
