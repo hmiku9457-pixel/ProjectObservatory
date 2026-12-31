@@ -1,0 +1,177 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "description": "Fictional orbital archive",
+    "lifecycle": "productive"
+  },
+  "metadata": {
+    "updatedAt": "2026-12-31T10:00:00+01:00"
+  },
+  "environments": [
+    {
+      "id": "prod",
+      "name": "Production",
+      "type": "production"
+    }
+  ],
+  "monitoring": {
+    "websites": [
+      {
+        "id": "web",
+        "url": "https://archive.invalid",
+        "environmentId": "prod"
+      }
+    ],
+    "workflows": [
+      {
+        "id": "wf",
+        "workflow": "build.yml",
+        "environmentId": "prod",
+        "branch": "main",
+        "event": "push",
+        "purpose": "test"
+      }
+    ]
+  },
+  "developmentPlans": [
+    {
+      "id": "plan",
+      "title": "Archive expansion",
+      "status": "active",
+      "goal": "Expand archive",
+      "packageIds": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  ],
+  "developmentPackages": [
+    {
+      "id": "p1",
+      "title": "Foundation",
+      "status": "completed"
+    },
+    {
+      "id": "p2",
+      "title": "Search",
+      "status": "implementing",
+      "childPackageIds": [
+        "p4"
+      ],
+      "featureIds": [
+        "f1"
+      ]
+    },
+    {
+      "id": "p3",
+      "title": "Legacy import",
+      "status": "cancelled"
+    },
+    {
+      "id": "p4",
+      "title": "Index",
+      "status": "planned"
+    }
+  ],
+  "features": [
+    {
+      "id": "f1",
+      "title": "Search",
+      "status": "implementing",
+      "ideaIds": [
+        "i1"
+      ]
+    }
+  ],
+  "ideas": [
+    {
+      "id": "i1",
+      "title": "Search archive",
+      "status": "adopted",
+      "origin": "user",
+      "createdAt": "2026-12-20"
+    },
+    {
+      "id": "i2",
+      "title": "Star catalog",
+      "status": "collected",
+      "origin": "agent",
+      "createdAt": "2026-12-21"
+    }
+  ],
+  "findings": [
+    {
+      "id": "bug",
+      "title": "Slow index",
+      "type": "performance",
+      "impact": "medium",
+      "status": "open",
+      "createdAt": "2026-12-20",
+      "environmentIds": [
+        "prod"
+      ]
+    },
+    {
+      "id": "accepted",
+      "title": "Minor delay",
+      "type": "performance",
+      "impact": "low",
+      "status": "accepted",
+      "createdAt": "2026-12-20",
+      "resolution": {
+        "summary": "Accepted",
+        "date": "2026-12-21"
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Index format",
+      "status": "open",
+      "blocking": true,
+      "createdAt": "2026-12-20"
+    }
+  ],
+  "dates": [
+    {
+      "id": "event",
+      "title": "Archive demonstration",
+      "type": "event",
+      "date": "2027-01-03",
+      "commitment": "binding",
+      "status": "pending",
+      "impact": "medium",
+      "preparationIds": [
+        "prep"
+      ]
+    },
+    {
+      "id": "target",
+      "title": "Optional milestone",
+      "type": "target",
+      "date": "2027-01-01",
+      "commitment": "target",
+      "status": "pending",
+      "impact": "medium"
+    }
+  ],
+  "preparations": [
+    {
+      "id": "prep",
+      "title": "Prepare demo",
+      "status": "open",
+      "impact": "medium"
+    }
+  ],
+  "restrictions": [
+    {
+      "id": "freeze",
+      "title": "Release freeze",
+      "type": "codeFreeze",
+      "status": "active",
+      "startDate": "2026-12-30"
+    }
+  ]
+}
