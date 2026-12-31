@@ -1,4 +1,8 @@
 # Project status contract — v1.0 working specification
+
+## Binding scope override — isolated external draft
+The external implementation is strictly local and offline-capable, using entirely fictional fixture data. No GitHub account/repository access (including browsing other public repositories), no GitHub API calls, no Supabase SDK/API/project/database access, no real authentication, no external monitoring probes, no deployment, no workflows, no credentials. Supply source as a local folder/archive; owner alone imports changes into GitHub. Use provider-neutral interfaces and in-memory/local mock adapters; simulate refresh, failures, timestamps, auth and monitoring. Real integration is a separate owner-controlled future phase. References to live architecture below describe future intent only and are not authorization or requirements for this draft. Do not request access. No real project names, identifiers or infrastructure details in fixtures.
+
 Root PROJECT_STATUS.json. JSON Schema Draft 2020-12 to be authored and tested during implementation. Only schemaVersion, project, metadata required. English camelCase, short content in any language. Stable IDs unique across all repository objects, no cross-repo references. ISO dates or offset timestamps; omit optional fields; empty collections equivalent to absent. Unknown optional fields ignored and preserved by writers. Unsupported major or invalid document: technical hint, retain last good. No secrets, derived scores, UI positions or automatic GitHub data.
 ## Root fields
 - schemaVersion: string "1.0".
