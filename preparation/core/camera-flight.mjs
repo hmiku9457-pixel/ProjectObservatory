@@ -1,0 +1,3 @@
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+export function createCameraFlight(initial){let pose=structuredClone(initial),flight=null;return {start(target,now,duration=2000){flight={from:structuredClone(pose),to:structuredClone(target),start:now,duration:Math.max(0,duration)};if(!duration){pose=structuredClone(target);flight=null;}},sample(now){if(flight){const t=flight.duration===0?1:Math.max(0,Math.min(1,(now-flight.start)/flight.duration)),s=t*t*(3-2*t);pose={position:mix(flight.from.position,flight.to.position,s),target:mix(flight.from.target,flight.to.target,s)};if(t===1)flight=null;}return structuredClone(pose);},cancel(){flight=null;},get active(){return flight!==null;}};}
+
