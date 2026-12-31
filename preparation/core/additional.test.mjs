@@ -1,0 +1,10 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import {createAnimationController} from "./animation-controller.mjs";
+import {validateReferences} from "./references.mjs";
+test("animation preferences survive reduced motion",()=>{const c=createAnimationController();let frames=0,stops=0;c.register({id:"orbit",update(){frames++},stop(){stops++}});c.update(.016);c.setReducedMotion(true);c.update(.016);assert.equal(frames,1);assert.equal(stops,1);c.setReducedMotion(false);assert.equal(c.isActive("orbit"),true);c.setEnabled("orbit",false);assert.equal(c.isActive("orbit"),false);c.dispose();});
+test("quality suppression and disposal",()=>{const c=createAnimationController();let disposed=0;c.register({id:"clouds",qualities:["high","ultra"],dispose(){disposed++}});c.setQuality("low");assert.equal(c.isActive("clouds"),false);c.setQuality("high");assert.equal(c.isActive("clouds"),true);c.dispose();assert.equal(disposed,1);});
+test("missing package",()=>assert.equal(validateReferences({developmentPlans:[{id:"p",packageIds:["missing"]}]}).valid,false));
+test("cycle",()=>assert.equal(validateReferences({developmentPackages:[{id:"a",childPackageIds:["b"]},{id:"b",childPackageIds:["a"]}]}).valid,false));
+test("duplicate IDs",()=>assert.equal(validateReferences({ideas:[{id:"a"}],findings:[{id:"a"}]}).valid,false));
+test("valid parent",()=>assert.equal(validateReferences({developmentPlans:[{id:"p",packageIds:["a"]}],developmentPackages:[{id:"a",status:"planned"}]}).valid,true));
