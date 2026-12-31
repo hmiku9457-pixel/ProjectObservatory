@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "description": "Personal read-only project monitoring in an interactive 3D universe.",
+    "lifecycle": "concept"
+  },
+  "status": {
+    "summary": "Concept Draft 1 consolidated; repository documentation prepared. Implementation not started."
+  },
+  "developmentPackages": [
+    {
+      "id": "draft-1",
+      "title": "First functional draft",
+      "status": "planned",
+      "summary": "Implement the agreed product specification; no binding deadline.",
+      "links": [
+        {
+          "title": "Implementation brief",
+          "type": "documentation",
+          "url": "docs/IMPLEMENTATION_BRIEF.md"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "title": "Product specification",
+      "type": "documentation",
+      "url": "docs/PRODUCT_SPECIFICATION.md"
+    }
+  ],
+  "metadata": {
+    "updatedAt": "2026-12-31T00:00:00+01:00"
+  }
+}
