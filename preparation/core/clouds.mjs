@@ -1,0 +1,3 @@
+import {fbm,spherePoint} from "./noise.mjs";
+export function generateCloudMask({width=256,height=128,seed=0,coverage=.5}={}){if(!Number.isInteger(width)||!Number.isInteger(height)||width<2||height<2||width*height>2097152||!Number.isFinite(coverage)||coverage<0||coverage>1)throw new RangeError("Invalid cloud parameters");const data=new Uint8Array(width*height);for(let y=0;y<height;y++)for(let x=0;x<width;x++){const [a,b,c]=spherePoint(x/(width-1),y/(height-1));const n=fbm(a*5,b*5,c*5,seed);const t=Math.max(0,Math.min(1,(n-(1-coverage))/.18));data[y*width+x]=Math.round(255*t*t*(3-2*t));}return {width,height,data,colorSpace:"linear"};}
+
