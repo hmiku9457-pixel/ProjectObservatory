@@ -1,0 +1,3 @@
+const ranks={critical:4,urgent:3,attention:2,watch:1,info:0};
+// Presentation model only; actual semantic HTML and keyboard interaction remain UI responsibilities.
+export function accessibleProjects(projects,messages){const byRepo=new Map();for(const m of messages){if(!byRepo.has(m.repoId))byRepo.set(m.repoId,[]);byRepo.get(m.repoId).push(m);}return projects.map(p=>{const alerts=[...(byRepo.get(p.id)??[])].sort((a,b)=>(ranks[b.severity]??-1)-(ranks[a.severity]??-1)||String(a.rootId).localeCompare(String(b.rootId)));return {id:p.id,name:p.name,summary:p.summary??"",messages:alerts,highestSeverity:alerts[0]?.severity??null,messageCount:alerts.length};});}
