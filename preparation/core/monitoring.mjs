@@ -1,0 +1,3 @@
+import {operationalSeverity} from "./operational.mjs";
+// Normalize fictional observations; unknown/stale is not a new outage.
+export function monitoringMessages(repoId,observations){return observations.flatMap(o=>{if(o.freshness!=="fresh")return [];const kind=o.state==="maintenance"?"maintenance":o.kind==="workflow"&&o.state==="failed"?(o.purpose==="deployment"?"deployment":o.purpose==="test"?"test":"other"):["website","database"].includes(o.kind)&&["offline","inactive"].includes(o.state)?"outage":null;if(!kind)return [];return [{repoId,rootId:o.causeId??o.id,category:o.kind==="workflow"?"workflow":"operational",severity:operationalSeverity(kind,o.environment),title:o.title??o.id}];});}
