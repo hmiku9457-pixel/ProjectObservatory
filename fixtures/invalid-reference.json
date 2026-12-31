@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0",
+  "project": {
+    "description": "Fictional local project",
+    "lifecycle": "concept"
+  },
+  "metadata": {
+    "updatedAt": "2026-12-31T10:00:00+01:00"
+  },
+  "developmentPlans": [
+    {
+      "id": "bad",
+      "title": "Broken reference",
+      "status": "active",
+      "packageIds": [
+        "missing"
+      ]
+    }
+  ]
+}
