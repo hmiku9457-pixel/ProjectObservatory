@@ -5,14 +5,14 @@
     "lifecycle": "concept"
   },
   "status": {
-    "summary": "Concept Draft 1 consolidated; repository documentation prepared. Implementation not started."
+    "summary": "Concept consolidated; isolated offline draft planned. Live integrations deferred."
   },
   "developmentPackages": [
     {
       "id": "draft-1",
       "title": "First functional draft",
       "status": "planned",
-      "summary": "Implement the agreed product specification; no binding deadline.",
+      "summary": "Local functional platform using fictional fixtures only; no GitHub, Supabase or deployment.",
       "links": [
         {
           "title": "Implementation brief",
@@ -30,6 +30,6 @@
     }
   ],
   "metadata": {
-    "updatedAt": "2026-12-31T00:00:00+01:00"
+    "updatedAt": "2026-12-31T11:38:00+01:00"
   }
 }
