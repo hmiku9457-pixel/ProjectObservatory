@@ -1,0 +1,3 @@
+import {berlinDay} from "./temporal.mjs";
+export function validateDates(doc){const errors=[];const date=(v,path)=>{try{if(typeof v!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(v))throw new Error();return berlinDay(v);}catch{errors.push(path+": invalid calendar date");return NaN;}};for(const d of doc.dates??[]){const start=date(d.date,d.id+".date");if(d.endDate!==undefined){if(date(d.endDate,d.id+".endDate")<start)errors.push(d.id+": reversed date range");}else if(["developmentPeriod","maintenance"].includes(d.type))errors.push(d.id+": missing endDate");}for(const r of doc.restrictions??[]){const start=date(r.startDate,r.id+".startDate");if(r.endDate!==undefined&&date(r.endDate,r.id+".endDate")<start)errors.push(r.id+": reversed restriction range");}return errors;}
+
